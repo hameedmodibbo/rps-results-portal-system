@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Result Slip</title>
+<!-- Google Fonts: Lexend -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f3f4f6", // Slightly darker than white for contrast against paper
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Print specific styles to ensure clean output */
+        @media print {
+            body {
+                background-color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .printable-paper {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+            }
+            /* Ensure background graphics (like table rows) print */
+            table tr {
+                break-inside: avoid;
+            }
+        }
+        
+        /* A4 Aspect Ratio Simulation for desktop view */
+        .a4-ratio {
+            aspect-ratio: 210/297;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 antialiased min-h-screen flex flex-col">
+<!-- Top Action Bar (Navigation) -->
+<header class="no-print sticky top-0 z-50 w-full bg-white/90 dark:bg-[#1a2632]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 px-4 sm:px-10 py-3 shadow-sm">
+<div class="flex items-center justify-between max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Results Management System</h2>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Viewing Result Slip</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="hidden sm:inline">Download PDF</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-primary hover:bg-blue-600 text-white text-sm font-bold shadow-md shadow-blue-500/20 transition-all" onclick="window.print()">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Print Result</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-4 md:p-8 flex justify-center items-start">
+<!-- Printable Paper Container -->
+<!-- Mimics A4 Paper: White background, shadow, specific width -->
+<div class="printable-paper bg-white w-full max-w-[210mm] min-h-[297mm] mx-auto shadow-xl rounded-sm p-8 md:p-12 lg:p-16 flex flex-col relative">
+<!-- School Header -->
+<div class="flex flex-col items-center border-b-2 border-slate-100 pb-8 mb-8 text-center">
+<div class="size-20 bg-blue-50 rounded-full flex items-center justify-center mb-4 text-primary">
+<!-- Placeholder Logo -->
+<span class="material-symbols-outlined text-5xl">local_library</span>
+</div>
+<h1 class="text-slate-900 text-3xl md:text-4xl font-bold tracking-tight mb-2">Springfield High School</h1>
+<p class="text-slate-500 font-medium text-sm mb-4">123 Education Lane, Springfield, IL 62704 • info@springfieldhigh.edu</p>
+<div class="mt-2 inline-block px-4 py-1.5 bg-primary/5 rounded-full border border-primary/10">
+<h2 class="text-primary text-base font-bold tracking-wide uppercase">Term 2 - 2023/2024 Academic Session</h2>
+</div>
+</div>
+<!-- Student Details Grid -->
+<div class="bg-slate-50 rounded-lg p-6 mb-10 border border-slate-100">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+<!-- Name -->
+<div class="flex justify-between md:block">
+<p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Student Name</p>
+<p class="text-slate-900 text-lg font-medium">John Doe</p>
+</div>
+<!-- Admission No -->
+<div class="flex justify-between md:block">
+<p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Admission Number</p>
+<p class="text-slate-900 text-lg font-medium">SHS/2023/001</p>
+</div>
+<!-- Class -->
+<div class="flex justify-between md:block">
+<p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Class</p>
+<p class="text-slate-900 text-lg font-medium">Grade 10 - Science</p>
+</div>
+<!-- Date -->
+<div class="flex justify-between md:block">
+<p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Date Generated</p>
+<p class="text-slate-900 text-lg font-medium">Oct 24, 2023</p>
+</div>
+</div>
+</div>
+<!-- Results Table -->
+<div class="mb-10">
+<h3 class="text-slate-800 text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+                    Academic Performance
+                </h3>
+<div class="overflow-hidden rounded-lg border border-slate-200">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-200">
+<th class="py-3 px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider w-1/3">Subject</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">CA (30)</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Exam (70)</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Total (100)</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Grade</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/50">
+<td class="py-4 px-4 text-sm font-medium text-slate-900">Mathematics</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">28</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">65</td>
+<td class="py-4 px-4 text-sm font-bold text-slate-900 text-center">93</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center size-8 rounded-full bg-green-100 text-green-700 text-sm font-bold">A</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50">
+<td class="py-4 px-4 text-sm font-medium text-slate-900">English Language</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">25</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">60</td>
+<td class="py-4 px-4 text-sm font-bold text-slate-900 text-center">85</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center size-8 rounded-full bg-green-100 text-green-700 text-sm font-bold">A</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50">
+<td class="py-4 px-4 text-sm font-medium text-slate-900">Physics</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">22</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">58</td>
+<td class="py-4 px-4 text-sm font-bold text-slate-900 text-center">80</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center size-8 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">B</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50">
+<td class="py-4 px-4 text-sm font-medium text-slate-900">Chemistry</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">26</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">62</td>
+<td class="py-4 px-4 text-sm font-bold text-slate-900 text-center">88</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center size-8 rounded-full bg-green-100 text-green-700 text-sm font-bold">A</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50">
+<td class="py-4 px-4 text-sm font-medium text-slate-900">Biology</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">20</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">55</td>
+<td class="py-4 px-4 text-sm font-bold text-slate-900 text-center">75</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center size-8 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">B</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50">
+<td class="py-4 px-4 text-sm font-medium text-slate-900">Civic Education</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">24</td>
+<td class="py-4 px-4 text-sm text-slate-600 text-center">52</td>
+<td class="py-4 px-4 text-sm font-bold text-slate-900 text-center">76</td>
+<td class="py-4 px-4 text-center">
+<span class="inline-flex items-center justify-center size-8 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">B</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Summary Section -->
+<div class="flex flex-col md:flex-row gap-8 justify-between items-start mb-16">
+<!-- Remarks Box -->
+<div class="flex-1 w-full md:w-auto">
+<h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Class Teacher's Remark</h4>
+<div class="p-4 bg-slate-50 border border-slate-100 rounded-lg">
+<p class="text-slate-800 italic text-sm">"John has shown exceptional dedication this term, particularly in the sciences. An excellent result overall. Keep up the momentum!"</p>
+</div>
+</div>
+<!-- Scores Summary -->
+<div class="w-full md:w-64 bg-slate-900 text-white p-6 rounded-xl shadow-lg">
+<div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-3">
+<span class="text-slate-400 text-sm font-medium">Total Score</span>
+<span class="text-xl font-bold">497<span class="text-slate-500 text-sm font-normal">/600</span></span>
+</div>
+<div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-3">
+<span class="text-slate-400 text-sm font-medium">Average</span>
+<span class="text-xl font-bold text-primary">82.8%</span>
+</div>
+<div class="flex justify-between items-center pt-1">
+<span class="text-slate-400 text-sm font-medium">Position</span>
+<span class="text-lg font-bold text-green-400">3rd</span>
+</div>
+</div>
+</div>
+<!-- Footer / Signature -->
+<div class="mt-auto pt-10 flex justify-between items-end">
+<div class="text-center">
+<div class="w-48 border-b-2 border-slate-300 mb-2"></div>
+<p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Principal's Signature</p>
+</div>
+<div class="hidden md:block">
+<!-- QR Code Placeholder (Abstract) -->
+<div class="bg-white p-1 border border-slate-200 rounded w-20 h-20" data-alt="QR Code for result verification">
+<div class="w-full h-full bg-slate-900 flex items-center justify-center">
+<span class="material-symbols-outlined text-white">qr_code_2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom spacing for scroll -->
+<div class="h-20 w-full no-print"></div>
+</main>
+</body></html>

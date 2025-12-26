@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>School RMS Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<script type="module" src="dashboard.js"></script>
+
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d141b] dark:text-white font-display">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-10 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf3] dark:border-b-[#2a3b4d] bg-white dark:bg-[#1a2632] px-10 py-3 shadow-sm">
+<div class="flex items-center gap-4 text-[#0d141b] dark:text-white">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined !text-3xl">school</span>
+</div>
+<h2 class="text-[#0d141b] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">School RMS</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="hidden md:flex flex-col items-end mr-2">
+<span class="admin-name text-sm font-semibold text-[#0d141b] dark:text-white">John Doe</span>
+<span class="text-xs text-[#4c739a] dark:text-[#8b9bb4]">Administrator</span>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile picture placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB83c_qf5v-ZtL_rvEEZtEAc1dfpi44FQYN1Ai85Sw-MVgoctyE6lYy1R5Z_LC42K49R2YJ6s26_wiqZ4PozvEbHN_kiei_pzbicAL6WTtX4_vxttVKbpQpsLHpwKSmPkfUyzrLPOfd_dK0-HEH0GzaK5aH5kqh4nS9iXjTphgkpgKoh6-BHcQe_6ivp90GqIN4DFrmVErmVdt3TK_egLyoGOf0faq264EWXuO9RJ4atRWweB2kuorE07zXCMi38DDOQaXl0J0pZgg");'></div>
+<button class="logout flex items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-100 hover:bg-gray-200 dark:bg-[#2a3b4d] dark:hover:bg-[#384d63] text-[#0d141b] dark:text-white text-sm font-bold leading-normal transition-colors">
+<span class="material-symbols-outlined mr-2 !text-sm">logout</span>
+<span class="truncate">Logout</span>
+</button>
+</div>
+</header>
+<main class="layout-container flex h-full grow flex-col bg-background-light dark:bg-background-dark">
+<div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col max-w-[1024px] flex-1 gap-6">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4 px-4">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-[#0d141b] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Dashboard</h1>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#4c739a] dark:text-[#8b9bb4] !text-lg">calendar_month</span>
+<p class="text-[#4c739a] dark:text-[#8b9bb4] text-base font-normal leading-normal">Academic Year 2023/2024 - <span class="font-semibold text-primary">Term 1</span></p>
+</div>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary hover:bg-primary/90 text-white text-sm font-bold leading-normal shadow-md hover:shadow-lg transition-all">
+<span class="material-symbols-outlined mr-2 !text-lg">add</span>
+<span>New Entry</span>
+</button>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 px-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#4c739a] dark:text-[#8b9bb4] text-sm font-medium leading-normal uppercase tracking-wider">Total Students</p>
+<span class="material-symbols-outlined text-primary/60">groups</span>
+</div>
+<p id="totalStudents" class="text-[#0d141b] dark:text-white tracking-light text-3xl font-bold leading-tight">90</p>
+<p class="text-xs text-green-600 font-medium flex items-center mt-1">
+<span class="material-symbols-outlined !text-sm mr-1">trending_up</span> +5% from last term
+                            </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#4c739a] dark:text-[#8b9bb4] text-sm font-medium leading-normal uppercase tracking-wider">Classes Active</p>
+<span class="material-symbols-outlined text-primary/60">class</span>
+</div>
+<p id="totalClasses" class="text-[#0d141b] dark:text-white tracking-light text-3xl font-bold leading-tight">3</p>
+<p class="text-xs text-[#4c739a] dark:text-[#8b9bb4] font-medium mt-1">Pri 1, Pri 2, Pri 3</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#4c739a] dark:text-[#8b9bb4] text-sm font-medium leading-normal uppercase tracking-wider">Terms Completed</p>
+<span class="material-symbols-outlined text-primary/60">history_edu</span>
+</div>
+<p class="text-[#0d141b] dark:text-white tracking-light text-3xl font-bold leading-tight">1</p>
+<p class="text-xs text-[#4c739a] dark:text-[#8b9bb4] font-medium mt-1">Current: Term 2</p>
+</div>
+</div>
+<!-- Classes Section -->
+<div class="px-4 pt-4">
+<h3 class="text-[#0d141b] dark:text-white tracking-light text-2xl font-bold leading-tight text-left pb-4">Manage Classes</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group flex flex-col rounded-xl bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Abstract blue geometric pattern background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAkd2sIm1Tl_U98LB2QwhI7VZsaK6lIgAB0LqVWxslmtp3GeQ_wvvNU9RPTB-5REzlK9nDFTukXwOg5g9MW-V7QA2WWaShO4aS9BZUIYpUFKyLQzvJ-2eXschD4aFaMkvrImaVSFG0l3WuYPA3Pywe0g9USx5nD_ifrkMNKo3Whw0H_BYAg8E0MOJgbVjuWl8_5rHbEymh2A_f9bo8yCcStdpRil58RSewklnVUqXXu5kjua-KuVllyvy5PBWjXEH7CTAxcseMyiyM");'>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors"></div>
+<div class="absolute bottom-3 left-4 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold uppercase tracking-wider text-[#0d141b] dark:text-white">Primary 1</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<p class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight">Primary 1</p>
+<span class="inline-flex items-center rounded-full bg-yellow-100 dark:bg-yellow-900/30 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:text-yellow-300">
+                                                Results Pending
+                                            </span>
+</div>
+<div class="flex items-center gap-2 text-[#4c739a] dark:text-[#8b9bb4] text-sm">
+<span class="material-symbols-outlined !text-sm">person</span>
+<span>32 Students</span>
+</div>
+</div>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center rounded-lg h-9 px-4 bg-[#e7edf3] hover:bg-[#dbe4ed] dark:bg-[#2a3b4d] dark:hover:bg-[#384d63] text-[#0d141b] dark:text-white text-sm font-semibold leading-normal transition-colors group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary">
+<span>Manage Results</span>
+<span class="material-symbols-outlined ml-2 !text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col rounded-xl bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Abstract soft blue gradient background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPIezYU2sJMkYVLFozUeXaJ8F09z_gqUlLT6HwjA1CSyzsQfeKaHFedCnxEmubdXTvx3VDp6FkAOW4pYpUIyVAC8k3i5X8Oo9ZneNoKvNFRWbtJsbA4qwhLpWx4e-Kt9zPQcroL_LJ0G6CRKLyRb8iNNOpesn3L-atW5ZJVNxgn2L0BTgNIUIrGuAVJEvf96pNZWbJ_p-sK1YntNAh9HuXrnEmdtag2iNWd-PntqHyifThsFaeaR79gCHGkJovvJ9ytHeUUHFjjik");'>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors"></div>
+<div class="absolute bottom-3 left-4 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold uppercase tracking-wider text-[#0d141b] dark:text-white">Primary 2</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<p class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight">Primary 2</p>
+<span class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:text-green-300">
+                                                Completed
+                                            </span>
+</div>
+<div class="flex items-center gap-2 text-[#4c739a] dark:text-[#8b9bb4] text-sm">
+<span class="material-symbols-outlined !text-sm">person</span>
+<span>28 Students</span>
+</div>
+</div>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center rounded-lg h-9 px-4 bg-[#e7edf3] hover:bg-[#dbe4ed] dark:bg-[#2a3b4d] dark:hover:bg-[#384d63] text-[#0d141b] dark:text-white text-sm font-semibold leading-normal transition-colors group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary">
+<span>View Results</span>
+<span class="material-symbols-outlined ml-2 !text-sm">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col rounded-xl bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Abstract minimal blue shapes background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcA9UQihpQW2yMoSiUAXy6g0UASs8ksKM1IVqsjTZ2uR8ceDpeorDsit466oe_MQm_5J-bDWd_LtVCNusNQS8xyk4l6UWOJ0XRWwAHjl2CPIM0cmylJm5iMaKeFeXsB8UcbSCIeAXGbAu3F8rHm_bgXUBfKm8drKl_sugjNZjZNRkIslzwTPS3y4Pmu8wBsgErZVK3U4tjZV5pwpiVUP42VZ0yJsmhHMoCrSjLKBnbtFXcxLQpNiJVo5SFp5kRmrmhrib-TkGSZWE");'>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors"></div>
+<div class="absolute bottom-3 left-4 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold uppercase tracking-wider text-[#0d141b] dark:text-white">Primary 3</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<p class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight">Primary 3</p>
+<span class="inline-flex items-center rounded-full bg-yellow-100 dark:bg-yellow-900/30 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:text-yellow-300">
+                                                Results Pending
+                                            </span>
+</div>
+<div class="flex items-center gap-2 text-[#4c739a] dark:text-[#8b9bb4] text-sm">
+<span class="material-symbols-outlined !text-sm">person</span>
+<span>30 Students</span>
+</div>
+</div>
+<div class="mt-auto pt-2">
+<button class="w-full flex items-center justify-center rounded-lg h-9 px-4 bg-[#e7edf3] hover:bg-[#dbe4ed] dark:bg-[#2a3b4d] dark:hover:bg-[#384d63] text-[#0d141b] dark:text-white text-sm font-semibold leading-normal transition-colors group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary">
+<span>Manage Results</span>
+<span class="material-symbols-outlined ml-2 !text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Add Class Placeholder (Optional Visual Balance) -->
+<div
+ id="addClassCard" class="flex flex-col items-center justify-center rounded-xl bg-transparent border-2 border-dashed border-[#cfdbe7] dark:border-[#2a3b4d] min-h-[250px] p-6 hover:border-primary/50 hover:bg-white/50 dark:hover:bg-[#1a2632]/50 cursor-pointer transition-all group">
+
+<div class="size-12 rounded-full bg-[#f6f7f8] dark:bg-[#2a3b4d] flex items-center justify-center mb-4 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[#4c739a] dark:text-[#8b9bb4] group-hover:text-primary">add</span>
+</div>
+<p class="text-[#0d141b] dark:text-white font-bold text-lg">Add New Class</p>
+<p class="text-[#4c739a] dark:text-[#8b9bb4] text-sm mt-1">Setup a new classroom</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<!-- Add Class Modal -->
+<div
+  id="addClassModal"
+  class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50"
+>
+  <div class="bg-white dark:bg-[#1a2632] rounded-xl w-full max-w-sm p-6 shadow-lg">
+    <h3 class="text-lg font-bold mb-4">Add New Class</h3>
+
+    <input
+      id="classNameInput"
+      type="text"
+      placeholder="e.g. Primary 4"
+      class="w-full rounded-lg border border-gray-300 dark:border-[#2a3b4d] bg-transparent px-3 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-primary"
+    />
+
+    <div class="flex justify-end gap-3">
+      <button
+        id="cancelAddClass"
+        class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-[#2a3b4d]"
+      >
+        Cancel
+      </button>
+      <button
+        id="saveClass"
+        class="px-4 py-2 rounded-lg bg-primary text-white"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
