@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Login - Results Management System</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+
+
+   <script type="module" src="./login.js"></script>
+
+   
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              display: ["Lexend", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col items-center justify-center text-[#0d141b] dark:text-slate-200 p-4"
+  >
+    <!-- Main Container -->
+    <div
+      class="w-full max-w-[480px] bg-white dark:bg-[#1a2632] rounded-xl shadow-sm border border-[#e5e7eb] dark:border-slate-700 flex flex-col p-8 sm:p-10"
+    >
+      <!-- Header Section -->
+      <div class="flex flex-col items-center justify-center pb-6">
+        <!-- Optional Logo Placeholder could go here -->
+         
+        <div
+          class="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-lg mb-4 text-primary"
+        >
+          <span class="material-symbols-outlined" style="font-size: 32px"
+            >school</span
+          >
+        </div>
+        <h1
+          class="text-[#0d141b] dark:text-white text-[28px] font-bold leading-tight text-center tracking-tight"
+        >
+          Results Management System
+        </h1>
+        <p
+          class="text-[#4c739a] dark:text-slate-400 text-lg font-medium leading-normal text-center pt-2"
+        >
+          Admin Portal Login
+        </p>
+      </div>
+      <!-- Form Section -->
+      <form id="loginForm" class="flex flex-col gap-5 w-full">
+        <!-- Email Field -->
+        <label class="flex flex-col gap-2">
+          <p
+            class="text-[#0d141b] dark:text-slate-200 text-base font-medium leading-normal"
+          >
+            Email Address
+          </p>
+          <div class="relative">
+           <input
+  name="email"
+  class="form-input email-field flex w-full rounded-lg border border-[#cfdbe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-800 dark:text-white h-12 px-4"
+  placeholder="admin@school.edu"
+  type="email"
+/>
+
+          </div>
+        </label>
+        <!-- Password Field -->
+        <label class="flex flex-col gap-2">
+          <div class="flex justify-between items-center">
+            <p
+              class="text-[#0d141b] dark:text-slate-200 text-base font-medium leading-normal"
+            >
+              Password
+            </p>
+          </div>
+          <div
+            class="flex w-full items-center rounded-lg border border-[#cfdbe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-800 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary h-12 overflow-hidden transition-all"
+          >
+           <input
+  name="password"
+  class="form-input pass-field flex-1 w-full bg-transparent border-none dark:text-white px-4 h-full"
+  placeholder="Enter password"
+  type="password"
+/>
+
+            <button
+              class="flex items-center justify-center px-4 text-[#4c739a] hover:text-primary transition-colors h-full focus:outline-none"
+              type="submit"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >visibility_off</span
+              >
+            </button>
+          </div>
+        </label>
+        <!-- Forgot Password Link -->
+        <div class="flex justify-end">
+          <a
+            class="text-primary text-sm font-medium leading-normal hover:underline"
+            href="#"
+          >
+            Forgot Password?
+          </a>
+        </div>
+        <!-- Submit Button -->
+        <button
+          class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-blue-600 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900 mt-2"
+        >
+          Sign In
+        </button>
+      </div>
+    </div>
+    <!-- Footer Copyright -->
+    <div class="mt-8 text-center">
+      <p class="text-[#4c739a] dark:text-slate-500 text-sm font-normal">
+        © 2025 SpringField Primary School. All rights reserved.
+      </p>
+      <div class="mt-2 text-center">
+        <a
+          class="text-[#4c739a] dark:text-slate-500 text-sm hover:text-primary transition-colors"
+          href="#"
+          >Need Help?</a
+        >
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,5 +1,10 @@
 import { supabase } from "./supabase.js";
 
+const classesGrid = document.getElementById("classesGrid");
+const totalClassesElem = document.getElementById("totalClasses");
+
+
+
 window.addEventListener("DOMContentLoaded", async () => {
   // Check user login
   const { data: { user } } = await supabase.auth.getUser();
@@ -9,10 +14,10 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (adminNameEl) adminNameEl.textContent = user.email;
 
   // Fetch and display total students
-  await fetchTotalStudents();
+//   await fetchTotalStudents();
 
   // Fetch and render all class cards + update total classes
-  await fetchAndRenderClasses();
+  await renderClasses();
 });
 
 // Logout handler
@@ -26,57 +31,76 @@ if (logoutBtn) {
 
 // ------------------- Functions ------------------- //
 
-async function fetchTotalStudents() {
+async function fetchStudentCounts() {
   const { data, error } = await supabase
     .from("students")
-    .select("*", { count: "exact" });
+    .select("class_id", { count: "exact" })
+    .neq("class_id", null);
 
-  if (error) return console.error("Error fetching total students:", error);
+  if (error) {
+    console.error("Error fetching student counts:", error);
+    return {};
+  }
 
-  const totalStudentsEl = document.getElementById("totalStudents");
-  if (totalStudentsEl) totalStudentsEl.textContent = data?.length || 0;
+  // build { classId: count }
+  const counts = {};
+  data.forEach(row => {
+    counts[row.class_id] = (counts[row.class_id] || 0) + 1;
+  });
+
+  return counts;
 }
 
-async function fetchAndRenderClasses() {
-  const { data: classes, error } = await supabase
-    .from("classes")
-    .select("*")
-    .order("id", { ascending: true });
 
-  if (error) return console.error("Error fetching classes:", error);
 
-  const classesGrid = document.querySelector(".grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3");
-  if (!classesGrid) return;
 
-  classesGrid.innerHTML = ""; // clear existing cards
+
+async function renderClasses() {
+    if (!classesGrid || !totalClassesElem) {
+  console.error("Classes grid or totalClasses element not found");
+  return;
+}
+      classesGrid.innerHTML = "";
+
+  const [{ data: classes, error }, studentCounts] = await Promise.all([
+    supabase.from("classes").select("*").order("id", { ascending: true }),
+    fetchStudentCounts()
+  ]);
+
+  if (error) {
+    console.error("Error fetching classes:", error);
+    return;
+  }
+
+  totalClassesElem.textContent = classes.length;
 
   classes.forEach(cls => {
-    const safeClassName = cls.class_name.replace(/[^a-zA-Z0-9 ]/g, "");
-    const imageUrl = `https://via.placeholder.com/400x150?text=${encodeURIComponent(safeClassName)}`;
+    const count = studentCounts[cls.id] || 0;
+    const imageUrl = `https://placehold.co/400x150?text=${encodeURIComponent(cls.class_name)}`;
 
     const cardHTML = `
-      <div class="group flex flex-col rounded-xl bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
-        <div class="h-32 w-full bg-cover bg-center relative" style='background-image: url("${imageUrl}");'>
-          <div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors"></div>
-          <div class="absolute bottom-3 left-4 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold uppercase tracking-wider text-[#0d141b] dark:text-white">${cls.class_name}</div>
-        </div>
-        <div class="p-5 flex flex-col gap-4 flex-1">
-          <div class="flex flex-col gap-1">
-            <div class="flex justify-between items-center">
-              <p class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight">${cls.class_name}</p>
-              <span class="inline-flex items-center rounded-full bg-yellow-100 dark:bg-yellow-900/30 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:text-yellow-300">
-                Results Pending
-              </span>
-            </div>
-            <div class="flex items-center gap-2 text-[#4c739a] dark:text-[#8b9bb4] text-sm">
-              <span class="material-symbols-outlined text-sm">person</span>
-              <span>0 Students</span>
-            </div>
+      <div class="group flex flex-col rounded-xl bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3b4d] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+        <div class="h-32 bg-cover bg-center relative" style="background-image:url('${imageUrl}')">
+          <div class="absolute inset-0 bg-primary/20"></div>
+          <div class="absolute bottom-3 left-4 bg-white/90 px-2 py-1 rounded text-xs font-bold uppercase">
+            ${cls.class_name}
           </div>
-          <div class="mt-auto pt-2">
-            <button class="w-full flex items-center justify-center rounded-lg h-9 px-4 bg-[#e7edf3] hover:bg-[#dbe4ed] dark:bg-[#2a3b4d] dark:hover:bg-[#384d63] text-[#0d141b] dark:text-white text-sm font-semibold leading-normal transition-colors group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary">
-              <span>Manage Results</span>
-              <span class="material-symbols-outlined ml-2 !text-sm">arrow_forward</span>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <p class="text-lg font-bold">${cls.class_name}</p>
+
+          <div class="flex items-center gap-2 text-sm text-[#4c739a] mt-1">
+            <span class="material-symbols-outlined text-sm">person</span>
+            <span>${count} Student${count !== 1 ? "s" : ""}</span>
+          </div>
+
+          <div class="mt-auto pt-3">
+            <button
+              class="manage-results-btn w-full h-9 rounded-lg font-semibold"
+              data-class-id="${cls.id}"
+            >
+              Manage Results →
             </button>
           </div>
         </div>
@@ -86,9 +110,25 @@ async function fetchAndRenderClasses() {
     classesGrid.insertAdjacentHTML("beforeend", cardHTML);
   });
 
-  // Update total classes count
-  const totalClassesElem = document.getElementById("totalClasses");
-  if (totalClassesElem) totalClassesElem.textContent = classes.length;
+  attachManageResultsHandlers();
+}
+
+
+function attachManageResultsHandlers() {
+  const buttons = document.querySelectorAll(".manage-results-btn");
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const classId = btn.dataset.classId;
+      const className = btn.closest(".group")?.querySelector("p.text-lg")?.textContent || "";
+      
+      // Save info to localStorage for next page
+      localStorage.setItem("selectedClassId", classId);
+      localStorage.setItem("selectedClassName", className);
+
+      // Navigate to class results page
+      window.location.href = "class-results.html"; 
+    });
+  });
 }
 
 // ------------------- Modal Logic ------------------- //
@@ -121,10 +161,12 @@ if (saveClassBtn && classNameInput && addClassModal) {
     saveClassBtn.disabled = true;
     saveClassBtn.textContent = "Saving...";
 
-    const classCode = className
-      .toUpperCase()
-      .replace(/\s+/g, "")
-      .replace("PRIMARY", "PRI");
+   const normalized = className.trim().replace(/\s+/g, " ");
+const classCode = normalized
+  .toUpperCase()
+  .replace(/^PRIMARY\s*/,"PRI")
+  .replace(/\s+/g, "");
+
 
     const { error, data } = await supabase
       .from("classes")
@@ -140,7 +182,7 @@ if (saveClassBtn && classNameInput && addClassModal) {
     }
 
     // append the new card dynamically
-    await fetchAndRenderClasses(); // refresh class cards + stats
+    await renderClasses(); // refresh class cards + stats
 
     // Reset modal
     classNameInput.value = "";
@@ -151,3 +193,4 @@ if (saveClassBtn && classNameInput && addClassModal) {
     saveClassBtn.textContent = "Save";
   });
 }
+
