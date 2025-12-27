@@ -156,4 +156,4 @@ tbody.addEventListener("click", e => {
 });
 
 // ---------------- INITIAL RENDER ----------------
-renderStudents(parseInt(termSelect.value));
+renderStudents(parseInt(termSelect.value)); 

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enter Student Results - Results Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Remove arrows from number input */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Main Layout -->
+<div class="relative flex h-full w-full flex-col overflow-x-hidden">
+<!-- Navbar -->
+<div class="w-full bg-white dark:bg-slate-900 border-b border-[#e7edf3] dark:border-slate-800">
+<div class="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8">
+<header class="flex items-center justify-between h-16">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="size-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Results Management System</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border-2 border-slate-100 dark:border-slate-700" data-alt="Teacher profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2oCtlDtRoDVyjt8wrWlZfNmKns05mfpY66OvyjmrSNu3mvte_dxm-UMUjSKfkuxmzoJejCcaX-BhM9DL4bkWOltQnkE23oR0DIbll29Ew253KIX84Mxe_b5zrSxW8PYZKdBsCxc-pdYytwd0QgCsc_cfqC97LXjJaj8Ga7dNm56vVGXYURqfJ37LMBkSuYs5ploYR015qN4ef0ftbAXRr4K3ch4KttjPCK1OcB0VU4rRsFw012ui9q4qKF0w0svINejViVu1HL-s");'>
+</div>
+</div>
+</header>
+</div>
+</div>
+<!-- Content Container -->
+<main class="flex-1 max-w-[960px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+<!-- Page Heading -->
+<div class="flex flex-col gap-2">
+<h1 class="text-slate-900 dark:text-white text-3xl font-black leading-tight tracking-tight">Enter Student Results</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal">Please fill in the details and scores below. Totals are calculated automatically.</p>
+</div>
+<!-- Student Information Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<h3 class="text-lg font-bold mb-4 text-slate-800 dark:text-slate-200 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                    Student Information
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Student Name -->
+<div class="md:col-span-6 flex flex-col gap-2">
+<label class="text-slate-900 dark:text-slate-100 text-sm font-medium">Student Full Name</label>
+<div class="relative">
+<input class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-slate-400" placeholder="e.g. John Doe" type="text"/>
+<span class="absolute right-4 top-3 text-slate-400 material-symbols-outlined text-[20px]">search</span>
+</div>
+</div>
+<!-- Class Select -->
+<div class="md:col-span-3 flex flex-col gap-2">
+<label class="text-slate-900 dark:text-slate-100 text-sm font-medium">Class</label>
+<div class="relative">
+<select class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select Class</option>
+<option value="1">Class 1</option>
+<option value="2">Class 2</option>
+<option value="3">Class 3</option>
+</select>
+<span class="absolute right-4 top-3.5 text-slate-500 pointer-events-none material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Term Select -->
+<div class="md:col-span-3 flex flex-col gap-2">
+<label class="text-slate-900 dark:text-slate-100 text-sm font-medium">Academic Term</label>
+<div class="relative">
+<select class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select Term</option>
+<option value="1">First Term</option>
+<option value="2">Second Term</option>
+<option value="3">Third Term</option>
+</select>
+<span class="absolute right-4 top-3.5 text-slate-500 pointer-events-none material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Scores Table Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+                        Subject Scores
+                    </h3>
+<div class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<span>Use 'Tab' to move between fields</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold">
+<th class="p-4 min-w-[180px]">Subject</th>
+<th class="p-4 w-[100px] text-center">Test 1 <span class="text-xs font-normal opacity-70">(20)</span></th>
+<th class="p-4 w-[100px] text-center">Test 2 <span class="text-xs font-normal opacity-70">(20)</span></th>
+<th class="p-4 w-[100px] text-center">Exams <span class="text-xs font-normal opacity-70">(60)</span></th>
+<th class="p-4 w-[100px] text-center">Total <span class="text-xs font-normal opacity-70">(100)</span></th>
+<th class="p-4 w-[80px] text-center">Grade</th>
+<th class="p-4 w-[120px]">Remark</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1: Arabic Language -->
+<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4 font-medium text-slate-900 dark:text-white">Arabic Language</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
+</td>
+<td class="p-3">
+<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
+</td>
+</tr>
+<!-- Row 2: Quran -->
+<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4 font-medium text-slate-900 dark:text-white">Quran</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
+</td>
+<td class="p-3">
+<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
+</td>
+</tr>
+<!-- Row 3: Fiqhu Sirah -->
+<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4 font-medium text-slate-900 dark:text-white">Fiqhu Sirah</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
+</td>
+<td class="p-3">
+<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
+</td>
+</tr>
+<!-- Row 4: Tahzib -->
+<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4 font-medium text-slate-900 dark:text-white">Tahzib</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
+</td>
+<td class="p-3">
+<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
+</td>
+</tr>
+<!-- Row 5: Hadith - Showing Example Filled State for Visuals -->
+<tr class="group bg-blue-50/30 dark:bg-blue-900/10 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors">
+<td class="p-4 font-medium text-slate-900 dark:text-white flex flex-col justify-center h-full">
+                                    Hadith
+                                    <span class="text-[10px] text-primary font-bold uppercase tracking-wide mt-0.5">Example Row</span>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-slate-900 dark:text-white" max="20" min="0" type="number" value="18"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-slate-900 dark:text-white" max="20" min="0" type="number" value="16"/>
+</td>
+<td class="p-3">
+<input class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-slate-900 dark:text-white" max="60" min="0" type="number" value="52"/>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 rounded bg-primary/10 dark:bg-primary/20 border border-transparent text-primary font-bold">86</div>
+</td>
+<td class="p-3">
+<div class="flex items-center justify-center h-10 text-emerald-600 dark:text-emerald-400 font-bold">A</div>
+</td>
+<td class="p-3">
+<div class="flex items-center h-10 text-emerald-600 dark:text-emerald-400 text-sm font-medium">Excellent</div>
+</td>
+</tr>
+</tbody>
+<!-- Footer Row -->
+<tfoot class="bg-slate-50 dark:bg-slate-950/50 border-t border-slate-200 dark:border-slate-800">
+<tr>
+<td class="p-4 font-bold text-slate-700 dark:text-slate-300">Grand Total</td>
+<td class="p-4 text-right text-xs text-slate-500 uppercase tracking-wide" colspan="3">Aggregate Score:</td>
+<td class="p-4 text-center font-black text-slate-800 dark:text-white text-lg">86</td>
+<td colspan="2"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+<!-- Action Area -->
+<div class="flex items-center justify-end gap-4 py-4 sticky bottom-0 bg-background-light dark:bg-background-dark/95 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800 -mx-8 px-8 sm:px-0 sm:mx-0 sm:border-t-0 sm:bg-transparent sm:backdrop-blur-none sm:static">
+<button class="px-6 py-3 rounded-lg text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    Cancel
+                </button>
+<button class="px-8 py-3 bg-primary hover:bg-blue-600 text-white rounded-lg font-bold shadow-lg shadow-blue-500/20 flex items-center gap-2 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+<span class="material-symbols-outlined">save</span>
+                    Save Results
+                </button>
+</div>
+</main>
+</div>
+</body></html>
