@@ -93,15 +93,22 @@
 <div class="md:col-span-6 flex flex-col gap-2">
 <label class="text-slate-900 dark:text-slate-100 text-sm font-medium">Student Full Name</label>
 <div class="relative">
-<input class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-slate-400" placeholder="e.g. John Doe" type="text"/>
-<span class="absolute right-4 top-3 text-slate-400 material-symbols-outlined text-[20px]">search</span>
+<input
+  id="studentName"
+  class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-slate-400"
+  placeholder="e.g. John Doe"
+  type="text"
+/>
 </div>
 </div>
 <!-- Class Select -->
 <div class="md:col-span-3 flex flex-col gap-2">
 <label class="text-slate-900 dark:text-slate-100 text-sm font-medium">Class</label>
 <div class="relative">
-<select class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer">
+<select
+  id="classSelect"
+  class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer"
+>
 <option disabled="" selected="" value="">Select Class</option>
 <option value="1">Class 1</option>
 <option value="2">Class 2</option>
@@ -114,7 +121,10 @@
 <div class="md:col-span-3 flex flex-col gap-2">
 <label class="text-slate-900 dark:text-slate-100 text-sm font-medium">Academic Term</label>
 <div class="relative">
-<select class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer">
+<select
+  id="termSelect"
+  class="w-full h-12 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 text-base focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer"
+>
 <option disabled="" selected="" value="">Select Term</option>
 <option value="1">First Term</option>
 <option value="2">Second Term</option>
@@ -150,143 +160,91 @@
 <th class="p-4 w-[120px]">Remark</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-<!-- Row 1: Arabic Language -->
-<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
-<td class="p-4 font-medium text-slate-900 dark:text-white">Arabic Language</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
-</td>
-<td class="p-3">
-<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
-</td>
-</tr>
-<!-- Row 2: Quran -->
-<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
-<td class="p-4 font-medium text-slate-900 dark:text-white">Quran</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
-</td>
-<td class="p-3">
-<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
-</td>
-</tr>
-<!-- Row 3: Fiqhu Sirah -->
-<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
-<td class="p-4 font-medium text-slate-900 dark:text-white">Fiqhu Sirah</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
-</td>
-<td class="p-3">
-<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
-</td>
-</tr>
-<!-- Row 4: Tahzib -->
-<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
-<td class="p-4 font-medium text-slate-900 dark:text-white">Tahzib</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="20" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium" max="60" min="0" placeholder="0" type="number"/>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div>
-</td>
-<td class="p-3">
-<div class="flex items-center h-10 text-slate-400 text-sm">-</div>
-</td>
-</tr>
-<!-- Row 5: Hadith - Showing Example Filled State for Visuals -->
-<tr class="group bg-blue-50/30 dark:bg-blue-900/10 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors">
-<td class="p-4 font-medium text-slate-900 dark:text-white flex flex-col justify-center h-full">
-                                    Hadith
-                                    <span class="text-[10px] text-primary font-bold uppercase tracking-wide mt-0.5">Example Row</span>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-slate-900 dark:text-white" max="20" min="0" type="number" value="18"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-slate-900 dark:text-white" max="20" min="0" type="number" value="16"/>
-</td>
-<td class="p-3">
-<input class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all font-medium text-slate-900 dark:text-white" max="60" min="0" type="number" value="52"/>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 rounded bg-primary/10 dark:bg-primary/20 border border-transparent text-primary font-bold">86</div>
-</td>
-<td class="p-3">
-<div class="flex items-center justify-center h-10 text-emerald-600 dark:text-emerald-400 font-bold">A</div>
-</td>
-<td class="p-3">
-<div class="flex items-center h-10 text-emerald-600 dark:text-emerald-400 text-sm font-medium">Excellent</div>
-</td>
-</tr>
+<tbody id="scoresTable" class="divide-y divide-slate-100 dark:divide-slate-800">
+  <!-- Row 1: Arabic Language -->
+  <tr data-subject="Arabic Language" class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+    <td class="p-4 font-medium text-slate-900 dark:text-white">Arabic Language</td>
+    <td class="p-3"><input data-score="test1" id="arabicTest1" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="test2" id="arabicTest2" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="exam" id="arabicExam" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="60" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><div data-total id="arabicTotal" class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div></td>
+    <td class="p-3"><div data-grade id="arabicGrade" class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div></td>
+    <td class="p-3"><div data-remark id="arabicRemark" class="flex items-center h-10 text-slate-400 text-sm">-</div></td>
+  </tr>
+
+  <!-- Row 2: Quran -->
+  <tr data-subject="Quran" class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+    <td class="p-4 font-medium text-slate-900 dark:text-white">Quran</td>
+    <td class="p-3"><input data-score="test1" id="quranTest1" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="test2" id="quranTest2" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="exam" id="quranExam" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="60" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><div data-total id="quranTotal" class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div></td>
+    <td class="p-3"><div data-grade id="quranGrade" class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div></td>
+    <td class="p-3"><div data-remark id="quranRemark" class="flex items-center h-10 text-slate-400 text-sm">-</div></td>
+  </tr>
+
+  <!-- Row 3: Fiqhu Sirah -->
+  <tr data-subject="Fiqhu Sirah" class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+    <td class="p-4 font-medium text-slate-900 dark:text-white">Fiqhu Sirah</td>
+    <td class="p-3"><input data-score="test1" id="fiqhuTest1" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="test2" id="fiqhuTest2" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="exam" id="fiqhuExam" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="60" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><div data-total id="fiqhuTotal" class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div></td>
+    <td class="p-3"><div data-grade id="fiqhuGrade" class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div></td>
+    <td class="p-3"><div data-remark id="fiqhuRemark" class="flex items-center h-10 text-slate-400 text-sm">-</div></td>
+  </tr>
+
+  <!-- Row 4: Tahzib -->
+  <tr data-subject="Tahzib" class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+    <td class="p-4 font-medium text-slate-900 dark:text-white">Tahzib</td>
+    <td class="p-3"><input data-score="test1" id="tahzibTest1" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="test2" id="tahzibTest2" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="20" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><input data-score="exam" id="tahzibExam" class="w-full text-center h-10 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" max="60" min="0" placeholder="0" type="number"/></td>
+    <td class="p-3"><div data-total id="tahzibTotal" class="flex items-center justify-center h-10 rounded bg-slate-100 dark:bg-slate-950 border border-transparent text-slate-500 font-bold">0</div></td>
+    <td class="p-3"><div data-grade id="tahzibGrade" class="flex items-center justify-center h-10 text-slate-400 font-medium">-</div></td>
+    <td class="p-3"><div data-remark id="tahzibRemark" class="flex items-center h-10 text-slate-400 text-sm">-</div></td>
+  </tr>
+
+  <!-- Row 5: Hadith -->
+  <tr data-subject="Hadith" class="group bg-blue-50/30 dark:bg-blue-900/10 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors">
+    <td class="p-4 font-medium text-slate-900 dark:text-white flex flex-col justify-center h-full">
+      Hadith
+      <span class="text-[10px] text-primary font-bold uppercase tracking-wide mt-0.5">Example Row</span>
+    </td>
+    <td class="p-3"><input data-score="test1" id="hadithTest1" class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800" max="20" min="0" value="18" type="number"/></td>
+    <td class="p-3"><input data-score="test2" id="hadithTest2" class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800" max="20" min="0" value="16" type="number"/></td>
+    <td class="p-3"><input data-score="exam" id="hadithExam" class="w-full text-center h-10 rounded border border-primary/30 dark:border-primary/30 bg-white dark:bg-slate-800" max="60" min="0" value="52" type="number"/></td>
+    <td class="p-3"><div data-total id="hadithTotal" class="flex items-center justify-center h-10 rounded bg-primary/10 dark:bg-primary/20 border border-transparent text-primary font-bold">86</div></td>
+    <td class="p-3"><div data-grade id="hadithGrade" class="flex items-center justify-center h-10 text-emerald-600 dark:text-emerald-400 font-bold">A</div></td>
+    <td class="p-3"><div data-remark id="hadithRemark" class="flex items-center h-10 text-emerald-600 dark:text-emerald-400 text-sm font-medium">Excellent</div></td>
+  </tr>
 </tbody>
-<!-- Footer Row -->
 <tfoot class="bg-slate-50 dark:bg-slate-950/50 border-t border-slate-200 dark:border-slate-800">
 <tr>
 <td class="p-4 font-bold text-slate-700 dark:text-slate-300">Grand Total</td>
 <td class="p-4 text-right text-xs text-slate-500 uppercase tracking-wide" colspan="3">Aggregate Score:</td>
-<td class="p-4 text-center font-black text-slate-800 dark:text-white text-lg">86</td>
+<td id="grandTotal" class="p-4 text-center font-black text-slate-800 dark:text-white text-lg">86</td>
 <td colspan="2"></td>
 </tr>
 </tfoot>
+
 </table>
 </div>
 </section>
 <!-- Action Area -->
 <div class="flex items-center justify-end gap-4 py-4 sticky bottom-0 bg-background-light dark:bg-background-dark/95 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800 -mx-8 px-8 sm:px-0 sm:mx-0 sm:border-t-0 sm:bg-transparent sm:backdrop-blur-none sm:static">
-<button class="px-6 py-3 rounded-lg text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<button id="cancelBtn" class="px-6 py-3 rounded-lg text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
                     Cancel
-                </button>
-<button class="px-8 py-3 bg-primary hover:bg-blue-600 text-white rounded-lg font-bold shadow-lg shadow-blue-500/20 flex items-center gap-2 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+</button>
+<button id="saveResultsBtn" class="px-8 py-3 bg-primary hover:bg-blue-600 text-white rounded-lg font-bold shadow-lg shadow-blue-500/20 flex items-center gap-2 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
 <span class="material-symbols-outlined">save</span>
                     Save Results
-                </button>
+</button>
 </div>
 </main>
 </div>
-</body></html>
+
+<script src="score-entry.js"></script>
+
+</body>
+</html>
