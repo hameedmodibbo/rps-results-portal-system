@@ -7,162 +7,134 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 
 
-/* ================================
-   SELECTORS
-================================ */
-const rows = document.querySelectorAll("tbody tr");
-const saveBtn = document.querySelector("button.bg-primary");
+/* ======================
+   AUTH GUARD
+====================== */
+async function requireAuth() {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
 
-/* ================================
-   GRADE & REMARK LOGIC
-================================ */
+  if (!session) {
+    window.location.href = "/login.html";
+  }
+}
+
+requireAuth();
+
+
+
+
+/* ======================
+   CORE FORM ELEMENTS
+====================== */
+const studentNameInput = document.getElementById("studentName");
+const classSelect = document.getElementById("classSelect");
+const termSelect = document.getElementById("termSelect");
+
+const saveBtn = document.getElementById("saveResultsBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+
+const scoresTable = document.getElementById("scoresTable");
+const grandTotalEl = document.getElementById("grandTotal");
+
+
+/* ======================
+   SCORE INPUTS (DYNAMIC)
+====================== */
+const scoreInputs = scoresTable.querySelectorAll("input[data-score]");
+const totalCells = scoresTable.querySelectorAll("[data-total]");
+const gradeCells = scoresTable.querySelectorAll("[data-grade]");
+const remarkCells = scoresTable.querySelectorAll("[data-remark]");
+
+/* ======================
+   SUBJECT ROWS
+====================== */
+const subjectRows = scoresTable.querySelectorAll("tr[data-subject]");
+
+console.log({
+  studentNameInput,
+  classSelect,
+  termSelect,
+  scoreInputs,
+  subjectRows,
+  grandTotalEl,
+});
+
+
+
+
+
+/* ======================
+   GRADING LOGIC
+====================== */
 function getGradeAndRemark(total) {
-  if (total >= 70) return { grade: "A", remark: "Excellent" };
-  if (total >= 60) return { grade: "B", remark: "Very Good" };
-  if (total >= 50) return { grade: "C", remark: "Good" };
+  if (total >= 75) return { grade: "A", remark: "Excellent" };
+  if (total >= 65) return { grade: "B", remark: "Very Good" };
+  if (total >= 55) return { grade: "C", remark: "Good" };
   if (total >= 45) return { grade: "D", remark: "Fair" };
+  if (total >= 40) return { grade: "E", remark: "Pass" };
   return { grade: "F", remark: "Fail" };
 }
 
-
-//===============================
-// SUBJECT MAP
-//================================
-const SUBJECT_MAP = {
-  "Arabic Language": 1,
-  "Quran": 2,
-  "Fiqhu Sirah": 3,
-  "Tahzib": 4,
-  "Hadith": 5
-};
-
-/* ================================
-   CALCULATE AGGREGATE
-================================ */
-function calculateAggregate() {
-  let sum = 0;
-  let count = 0;
-
-  rows.forEach(row => {
-    const totalCell = row.children[4];
-    const value = Number(totalCell.textContent);
-
-    if (!isNaN(value)) {
-      sum += value;
-      count++;
-    }
-  });
-
-  const aggregateCell = document.querySelector("tfoot td.text-lg");
-  aggregateCell.textContent = count ? Math.round(sum / count) : 0;
+function toNumber(value) {
+  return Number(value) || 0;
 }
 
-/* ================================
-   PER-ROW CALCULATION
-================================ */
-rows.forEach(row => {
-  const inputs = row.querySelectorAll("input[type='number']");
-  if (inputs.length !== 3) return;
 
-  inputs.forEach(input => {
+function calculateRow(row) {
+  const test1Input = row.querySelector('input[data-score="test1"]');
+  const test2Input = row.querySelector('input[data-score="test2"]');
+  const examInput  = row.querySelector('input[data-score="exam"]');
+
+  const totalEl  = row.querySelector("[data-total]");
+  const gradeEl  = row.querySelector("[data-grade]");
+  const remarkEl = row.querySelector("[data-remark]");
+
+  const test1 = toNumber(test1Input.value);
+  const test2 = toNumber(test2Input.value);
+  const exam  = toNumber(examInput.value);
+
+  const total = test1 + test2 + exam;
+
+  totalEl.textContent = total;
+
+  const { grade, remark } = getGradeAndRemark(total);
+
+  gradeEl.textContent = grade;
+  remarkEl.textContent = remark;
+}
+
+
+
+/* ======================
+   INPUT VALIDATION
+====================== */
+scoreInputs.forEach((input) => {
+  input.addEventListener("input", () => {
+    const scoreType = input.getAttribute("data-score");
+    const maxValue = scoreType === "exam" ? 60 : 20;
+    const value = toNumber(input.value);
+
+    if (value > maxValue) {
+      input.value = maxValue;
+    }
+  });
+});
+
+
+/* ======================
+   LIVE CALCULATION
+====================== */
+subjectRows.forEach((row) => {
+  const inputs = row.querySelectorAll('input[data-score]');
+
+  inputs.forEach((input) => {
     input.addEventListener("input", () => {
-      const test1 = Number(inputs[0].value) || 0;
-      const test2 = Number(inputs[1].value) || 0;
-      const exams = Number(inputs[2].value) || 0;
-
-      // Clamp values to max allowed
-      inputs[0].value = Math.min(test1, 20);
-      inputs[1].value = Math.min(test2, 20);
-      inputs[2].value = Math.min(exams, 60);
-
-      const total = test1 + test2 + exams;
-
-      const totalCell = row.children[4];
-      const gradeCell = row.children[5];
-      const remarkCell = row.children[6];
-
-      totalCell.textContent = total;
-
-      const { grade, remark } = getGradeAndRemark(total);
-      gradeCell.textContent = grade;
-      remarkCell.textContent = remark;
-
-      calculateAggregate();
+      calculateRow(row);
     });
   });
 });
 
-/* ================================
-   SAVE RESULTS (FRONTEND ONLY)
-================================ */
-saveBtn.addEventListener("click", async () => {
-  const studentNameInput = document.querySelector("input[type='text']");
-  const classSelect = document.querySelectorAll("select")[0];
-  const termSelect = document.querySelectorAll("select")[1];
 
-  const student_name = studentNameInput.value.trim();
-  const class_id = Number(classSelect.value);
-  const term = Number(termSelect.value);
-
-  if (!student_name || !class_id || !term) {
-    alert("Please fill Student Name, Class and Term");
-    return;
-  }
-
-  const rowsToInsert = [];
-
-  rows.forEach(row => {
-    const subjectName = row.children[0].innerText.trim();
-    const subject_id = SUBJECT_MAP[subjectName];
-
-    if (!subject_id) return;
-
-    const inputs = row.querySelectorAll("input[type='number']");
-    const test1 = Number(inputs[0].value) || 0;
-    const test2 = Number(inputs[1].value) || 0;
-    const exams = Number(inputs[2].value) || 0;
-    const total = test1 + test2 + exams;
-
-    const grade = row.children[5].textContent;
-    const remark = row.children[6].textContent;
-
-    rowsToInsert.push({
-      student_name,
-      class_id,
-      term,
-      subject_id,
-      test1,
-      test2,
-      exams,
-      total,
-      grade,
-      remark
-    });
-  });
-
-  if (!rowsToInsert.length) {
-    alert("No scores entered");
-    return;
-  }
-
-  saveBtn.disabled = true;
-  saveBtn.textContent = "Saving...";
-
-  const { error } = await supabase
-    .from("scores")
-    .insert(rowsToInsert);
-
-  saveBtn.disabled = false;
-  saveBtn.textContent = "Save Results";
-
-  if (error) {
-    console.error(error);
-    alert("Failed to save results");
-    return;
-  }
-
-  alert("Results saved successfully");
-
-  // Optional reset
-  location.reload();
-});
+subjectRows.forEach(calculateRow);
