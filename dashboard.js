@@ -3,18 +3,18 @@ import { supabase } from "./supabase.js";
 const classesGrid = document.getElementById("classesGrid");
 const totalClassesElem = document.getElementById("totalClasses");
 
-
-
 window.addEventListener("DOMContentLoaded", async () => {
   // Check user login
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return window.location.href = "login.html";
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return (window.location.href = "index.html");
 
   const adminNameEl = document.querySelector(".admin-name");
   if (adminNameEl) adminNameEl.textContent = user.email;
 
   // Fetch and display total students
-//   await fetchTotalStudents();
+  //   await fetchTotalStudents();
 
   // Fetch and render all class cards + update total classes
   await renderClasses();
@@ -25,7 +25,7 @@ const logoutBtn = document.querySelector(".logout");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
     await supabase.auth.signOut();
-    window.location.href = "login.html";
+    window.location.href = "index.html";
   });
 }
 
@@ -44,27 +44,23 @@ async function fetchStudentCounts() {
 
   // build { classId: count }
   const counts = {};
-  data.forEach(row => {
+  data.forEach((row) => {
     counts[row.class_id] = (counts[row.class_id] || 0) + 1;
   });
 
   return counts;
 }
 
-
-
-
-
 async function renderClasses() {
-    if (!classesGrid || !totalClassesElem) {
-  console.error("Classes grid or totalClasses element not found");
-  return;
-}
-      classesGrid.innerHTML = "";
+  if (!classesGrid || !totalClassesElem) {
+    console.error("Classes grid or totalClasses element not found");
+    return;
+  }
+  classesGrid.innerHTML = "";
 
   const [{ data: classes, error }, studentCounts] = await Promise.all([
     supabase.from("classes").select("*").order("id", { ascending: true }),
-    fetchStudentCounts()
+    fetchStudentCounts(),
   ]);
 
   if (error) {
@@ -74,7 +70,7 @@ async function renderClasses() {
 
   totalClassesElem.textContent = classes.length;
 
-  classes.forEach(cls => {
+  classes.forEach((cls) => {
     const count = studentCounts[cls.id] || 0;
     const imageUrl = `https://placehold.co/400x150?text=${encodeURIComponent(cls.class_name)}`;
 
@@ -113,20 +109,20 @@ async function renderClasses() {
   attachManageResultsHandlers();
 }
 
-
 function attachManageResultsHandlers() {
   const buttons = document.querySelectorAll(".manage-results-btn");
-  buttons.forEach(btn => {
+  buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const classId = btn.dataset.classId;
-      const className = btn.closest(".group")?.querySelector("p.text-lg")?.textContent || "";
-      
+      const className =
+        btn.closest(".group")?.querySelector("p.text-lg")?.textContent || "";
+
       // Save info to localStorage for next page
       localStorage.setItem("selectedClassId", classId);
       localStorage.setItem("selectedClassName", className);
 
       // Navigate to class results page
-      window.location.href = "class-results.html"; 
+      window.location.href = "class-results.html";
     });
   });
 }
@@ -161,12 +157,11 @@ if (saveClassBtn && classNameInput && addClassModal) {
     saveClassBtn.disabled = true;
     saveClassBtn.textContent = "Saving...";
 
-   const normalized = className.trim().replace(/\s+/g, " ");
-const classCode = normalized
-  .toUpperCase()
-  .replace(/^PRIMARY\s*/,"PRI")
-  .replace(/\s+/g, "");
-
+    const normalized = className.trim().replace(/\s+/g, " ");
+    const classCode = normalized
+      .toUpperCase()
+      .replace(/^PRIMARY\s*/, "PRI")
+      .replace(/\s+/g, "");
 
     const { error, data } = await supabase
       .from("classes")
@@ -193,6 +188,3 @@ const classCode = normalized
     saveClassBtn.textContent = "Save";
   });
 }
-
-
-
